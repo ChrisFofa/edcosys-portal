@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EdCoSys AI Lab</title>
+<meta name="claude:search" content="Sorting Factory is a children's web game about how AI learns. Players label fruit, recycling, skin samples or made-up creatures on a conveyor belt in the EdCoSys AI Lab, train a robot, watch it sort new objects, fix its mistakes and train it again. A bad-data round shows that wrong labels make a wrong AI. The Skin Lab line sorts skin cells, hair and fat cells, then builds the three skin layers. Game 2, Skin Detective: scan six cartoon clients for skin clues, name the skin type (normal, dry, oily, combination, sensitive), catch the AI’s mistakes and choose skin care. A small real classifier runs in the page. Also: machine learning game, train an AI, epidermis, dermis.">
+<meta name="description" content="Label the objects, train your robot and see how well it sorts.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#004b87">
+<link rel="icon" type="image/png" href="img/edcosys-mark.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+<noscript>This game needs JavaScript turned on.</noscript>
+<div id="app">
+  <header id="hud"></header>
+  <main id="stage" tabindex="-1"></main>
+  <footer id="tray"></footer>
+</div>
+<div id="live" class="sr" aria-live="polite"></div>
+<dialog id="words" aria-labelledby="wt"></dialog>
+<script src="js/model.js"></script>
+<script src="js/items.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/faces.js"></script>
+<script src="js/detective.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
