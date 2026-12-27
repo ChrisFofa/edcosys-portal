@@ -35,7 +35,7 @@
   function drawHud() {
     const two = G.phase.startsWith("sk"), STEPS = two ? CASE : SORT, front = G.phase === "home" || G.phase === "skHome";
     const at = STEPS.findIndex(s => s[0] === G.phase), inGame = at >= 0 || G.phase === "result", extra = { trick: "Bad-data round", duel: "Bad-data round", layers: "Skin layers", green: "Green apple test", mystery: "Mystery sample", guess: "Guess my rule" }[G.phase];
-    hud.innerHTML = (front ? "" : `<button class="sq" id="bHome" aria-label="Back to start">${icon("home")}</button>`) + `<img class="logo" src="img/edcosys-logo-white.png" alt="edcosys"><span class="sp"></span>` +
+    hud.innerHTML = `<a class="portal" href="../#lab" aria-label="Back to the portal">${icon("undo")}<span>Portal</span></a>` + (front ? "" : `<button class="sq" id="bHome" aria-label="Back to start">${icon("home")}</button>`) + `<img class="logo" src="img/edcosys-logo-white.png" alt="edcosys"><span class="sp"></span>` +
       (front ? `<nav class="tabs" aria-label="Games">${[["home", "Game 1", "Sorting Factory"], ["skHome", "Game 2", "Skin Detective"]].map(([p, a, b]) => `<button data-p="${p}" ${G.phase === p ? 'aria-current="page"' : ""}>${a}<span>${b}</span></button>`).join("")}</nav><span class="sp"></span>` : "") +
       (inGame ? `<ol id="steps" aria-label="Steps">${STEPS.map((s, i) => { const ok = at < 0 || i < at; return `<li class="${i === at ? "on" : ok ? "ok" : ""}" ${i === at ? 'aria-current="step"' : ""}>${ok ? icon("check") : ""}${s[1]}</li>`; }).join("")}</ol><span class="sp"></span>` : extra ? `<ol id="steps"><li class="on">${extra}</li></ol><span class="sp"></span>` : "") +
       `<button class="sq" id="bWords" aria-label="AI words">${icon("book")}</button><button class="sq" id="bSound" aria-label="Sound" aria-pressed="${G.sound}">${icon(G.sound ? "sound" : "mute")}</button>` + (document.fullscreenEnabled ? `<button class="sq" id="bFull" aria-label="Full screen">${icon("full")}</button>` : "");
@@ -398,7 +398,10 @@
   Object.assign(screens, Detective({ get G() { return G; }, get run() { return run; }, stage, tray, esc, save, wait, live, sfx, say, go: p => go(p), icon, robot, wall, calm, tag, shuffle }));
   const begin = l => { G.level = l; G.examples = []; G.batch = []; G.history = []; G.duel = null; G.tries = []; G.queue = lv().learn(G.size); go(lv().own ? "names" : "label"); };
   const build = (n = G.examples.length) => { const ex = G.examples.slice(0, n); model = Model.train(ex.map(e => lv().vector(e.item)), ex.map(e => e.label), lv().groups.length); };
-  function go(phase) { run++; G.phase = phase; screens.keys = null; save(); drawHud(); screens[phase](); if (!stage.contains(document.activeElement) && !tray.contains(document.activeElement)) stage.focus({ preventScroll: true }); }
+  /* the address always names the game on screen: /lab/ is Game 1, /lab/#detective is Game 2 */
+  const isTwo = () => G.phase.startsWith("sk"), hashTwo = () => /detective/i.test(location.hash);
+  const setHash = () => { if (isTwo() !== hashTwo()) try { history.replaceState(null, "", location.pathname + location.search + (isTwo() ? "#detective" : "")); } catch { } };
+  function go(phase) { run++; G.phase = phase; screens.keys = null; save(); setHash(); drawHud(); screens[phase](); if (!stage.contains(document.activeElement) && !tray.contains(document.activeElement)) stage.focus({ preventScroll: true }); }
   addEventListener("keydown", e => { if (!words.open && !e.target.matches("input") && !e.metaKey && !e.ctrlKey) screens.keys?.(e); });
 
   const start = d => {
@@ -407,11 +410,12 @@
     if (G.phase === "duel" && G.duel) G.phase = "trick"; if (/trick|duel/.test(G.phase) && !G.batch.length) G.phase = "home";
     if (G.phase === "sort" || G.phase === "result" && !G.batch.length) G.phase = "train";
     if (/^(green|mystery)$/.test(G.phase) && !G.batch.length) G.phase = "home"; if (/^(green|mystery)$/.test(G.phase)) G.phase = "result"; if (G.phase === "guess" && !G.batch.length) G.phase = "train";
-    if (/detective/i.test(location.hash) && !G.phase.startsWith("sk")) G.phase = "skHome";
+    if (hashTwo() && !isTwo()) G.phase = "skHome";
+    if (!hashTwo() && isTwo() && !(d && d.phase)) G.phase = "home";
     if (/^sk(Type|Ai|Care)$/.test(G.phase) && !(G.det?.type >= 0)) G.phase = "skHome";
     model = null; go(G.phase);
   };
-  addEventListener("hashchange", () => /detective/i.test(location.hash) && go("skHome"));
+  addEventListener("hashchange", () => { if (hashTwo() !== isTwo()) go(hashTwo() ? "skHome" : "home"); });
   const hot = window.claude?.hot; hot?.snapshot?.(() => G);
   hot?.ready ? hot.ready(start) : start(hot?.data);
   window.SortingFactory = { get state() { return G; }, go, start };

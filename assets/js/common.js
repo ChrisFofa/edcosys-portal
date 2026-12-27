@@ -10,7 +10,7 @@
     document.body.innerHTML = `
       <nav class="nav" aria-label="Main"><div class="container nav-row">
         <a href="index.html" class="nav-brand"><img src="assets/img/edcosys-portal-logo.png" alt="edcosys portal" width="248" height="30"></a>
-        <ul class="nav-links"><li><a href="index.html#courses">Courses</a></li><li><a href="lesson-1-1.html">Lesson 1.1</a></li></ul>
+        <ul class="nav-links"><li><a href="index.html#courses">Courses</a></li><li><a href="lesson-1-1.html">Lesson 1.1</a></li><li class="nav-lab"><a href="index.html#lab">AI Lab</a></li></ul>
         <span class="nav-user">Hi, ${esc(u.name)}</span></div></nav>
       <header class="page-head"><div class="container">
         <p class="crumbs"><a href="index.html">Learning Portal</a> › <a href="lesson-1-1.html">Lesson 1.1</a> › ${esc(crumb)}</p>

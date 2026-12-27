@@ -19,7 +19,7 @@
       <a href="./" class="nav-brand"><img src="assets/img/edcosys-portal-logo.png" alt="edcosys portal" width="248" height="30"></a>
       <ul class="nav-links">
         <li><a href="#courses">Courses</a></li>
-        <li><a href="#lab">AI Lab</a></li>
+        <li class="nav-lab"><a href="#lab">AI Lab</a></li>
         <li><a href="#start">Start learning</a></li>
       </ul>
       <span class="nav-user" id="navUser" hidden></span>
@@ -78,15 +78,35 @@
     <div class="container">
       <h2 class="section-title">AI Lab</h2>
       <p class="section-sub">Learn how AI works by playing. No sign-in needed.</p>
-      <article class="lab-card">
-        <a class="lab-shot" href="lab/" tabindex="-1" aria-hidden="true"><img src="assets/img/lab-sorting-factory.jpg" alt="" width="1100" height="620" loading="lazy"></a>
-        <div class="lab-text">
-          <p class="tag">Game</p>
-          <h3>Sorting Factory</h3>
-          <p>Label the objects, train your robot and see how well it sorts. Then find out what happens when the labels are wrong.</p>
-          <a class="btn btn-navy" href="lab/">Play Sorting Factory</a>
-        </div>
-      </article>
+      <div class="lab-grid">
+        <article class="lab-card">
+          <a class="lab-shot" href="lab/" tabindex="-1" aria-hidden="true"><img src="assets/img/lab-sorting-factory.jpg" alt="" width="1100" height="620" loading="lazy"></a>
+          <div class="lab-text">
+            <p class="tag">Game 1</p>
+            <h3>Sorting Factory</h3>
+            <p>Label the objects, train your robot and see how well it sorts.</p>
+            <a class="btn btn-navy" href="lab/" aria-label="Play Sorting Factory">Play</a>
+          </div>
+        </article>
+        <article class="lab-card">
+          <a class="lab-shot" href="lab/#detective" tabindex="-1" aria-hidden="true"><img src="assets/img/lab-skin-detective.jpg" alt="" width="1100" height="620" loading="lazy"></a>
+          <div class="lab-text">
+            <p class="tag">Game 2</p>
+            <h3>Skin Detective</h3>
+            <p>Find the clues on six cartoon clients, and work with the AI to solve each case.</p>
+            <a class="btn btn-navy" href="lab/#detective" aria-label="Play Skin Detective">Play</a>
+          </div>
+        </article>
+        <article class="lab-card">
+          <a class="lab-shot" href="lab/final/" tabindex="-1" aria-hidden="true"><img src="assets/img/lab-reboot-the-robot.jpg" alt="" width="816" height="460" loading="lazy"></a>
+          <div class="lab-text">
+            <p class="tag">Final game</p>
+            <h3>Reboot the Robot</h3>
+            <p>The robot has lost its memory. Win back all five parts!</p>
+            <a class="btn btn-navy" href="lab/final/" aria-label="Play Reboot the Robot">Play</a>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
 
