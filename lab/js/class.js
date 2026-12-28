@@ -57,7 +57,7 @@ function frame(title, other) {
   $("#snd").onclick = e => { mute = !mute; e.currentTarget.innerHTML = icon(mute ? "volume-x" : "volume-2"); e.currentTarget.setAttribute("aria-label", mute ? "Sound on" : "Sound off"); };
   if (document.documentElement.requestFullscreen) $("#full").onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => { }); else $("#full").hidden = true;
   document.addEventListener("keydown", e => {
-    if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+    if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || e.target.matches?.("input")) return;
     if ([" ", "Enter", "ArrowRight", "PageDown"].includes(e.key)) { if (e.key !== "ArrowRight" && e.key !== "PageDown" && document.activeElement?.matches("header *")) return; e.preventDefault(); $("#tray .go")?.click(); }
     const k = $(`#tray [data-key="${e.key.toLowerCase()}"]`); if (k) k.click();
   });
