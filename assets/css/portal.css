@@ -140,9 +140,7 @@ a { color: inherit; }
 .lab-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 .lab-card { display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid var(--edc-line); border-top: 5px solid var(--edc-gold); border-radius: 10px; overflow: hidden; box-shadow: 0 18px 40px -28px rgba(0, 55, 102, .6); }
 .lab-sub { margin: 64px 0 8px; font-size: 30px; line-height: 1.2; color: var(--edc-navy); scroll-margin-top: 96px; }
-.lab-wide { display: grid; grid-template-columns: 1.3fr 1fr; align-items: center; margin-bottom: 24px; }
-.lab-wide h3 { font-size: 30px; }
-.lab-wide .lab-text p:not(.tag) { font-size: 17px; }
+.lab-new { margin-bottom: 24px; }
 .lab-two { grid-template-columns: repeat(2, 1fr); }
 .lab-shot img { width: 100%; height: auto; aspect-ratio: 1100 / 620; object-fit: cover; }
 .lab-text { padding: 24px 26px 26px; display: flex; flex-direction: column; flex: 1; }

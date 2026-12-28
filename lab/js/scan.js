@@ -20,7 +20,7 @@
   function home() {
     const t = total(); info(`<span>${icon("star")} ${t} of 18</span>`);
     screen(`<h2 class="mid">${t === 18 ? "All 18 stars! You are a Scan Lab expert." : "Can you win all 18 stars?"}</h2><div class="games">${GAMES.map(g => `<button class="game" data-g="${g[0]}"><i class="pic">${icon(g[1])}</i><b>${g[2]}</b><span>${g[3]}</span>${starRow(stars[g[0]] || 0)}</button>`).join("")}</div><p>Drawings only. This is a learning game, not medical advice.</p>`,
-      [[icon("qr-code") + "Show the QR code", qr], ...(t ? [[icon("rotate-ccw") + "New player", () => { stars = {}; save(); home(); }]] : [])]);
+      [["Free play: Skin World", () => location.href = "skin-world.html"], [icon("qr-code") + "Show the QR code", qr], ...(t ? [[icon("rotate-ccw") + "New player", () => { stars = {}; save(); home(); }]] : [])]);
     $$(".game").forEach(b => b.onclick = () => PLAY[b.dataset.g]());
   }
   function qr() { info(""); screen(`<h2 class="mid">Scan to play Scan Lab</h2><div class="qr card">${QR}</div><p class="lead">chrisfofa.github.io/edcosys-portal</p>`, [[icon("undo-2") + "Back", home, { go: 1 }]]); }
